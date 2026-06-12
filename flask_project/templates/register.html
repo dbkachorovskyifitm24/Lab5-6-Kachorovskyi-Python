@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Реєстрація{% endblock %}
+
+{% block content %}
+{# Jinja2-макрос для рендерингу поля форми — аналог include, але з параметрами #}
+{% macro render_field(field) %}
+<div class="form-group {% if field.errors %}has-error{% endif %}">
+    <label for="{{ field.id }}">
+        {{ field.label.text }}
+        {% if field.flags.required %}<span class="required">*</span>{% endif %}
+    </label>
+    {{ field() }}
+    {% for error in field.errors %}
+    <span class="error-msg">{{ error }}</span>
+    {% endfor %}
+</div>
+{% endmacro %}
+
+<div class="form-wrapper">
+    <h1>Реєстрація на подію</h1>
+    <p class="form-desc">Заповніть форму для реєстрації участі в IT-заході.</p>
+
+    <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+
+        {{ render_field(form.name) }}
+        {{ render_field(form.email) }}
+        {{ render_field(form.category) }}
+        {{ render_field(form.message) }}
+
+        <div class="form-group {% if form.agree.errors %}has-error{% endif %}">
+            <label>
+                {{ form.agree() }} {{ form.agree.label.text }}
+            </label>
+            {% for error in form.agree.errors %}
+            <span class="error-msg">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Зареєструватись</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Скасувати</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

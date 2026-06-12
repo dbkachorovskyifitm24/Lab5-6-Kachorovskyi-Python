@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Події{% endblock %}
+
+{% block content %}
+<h1>Усі події <span class="count">({{ total }})</span></h1>
+
+{# Jinja2: арифметичний вираз — недоступно в DTL #}
+<p class="stats">Середня кількість місць: <strong>{{ avg_seats }}</strong></p>
+
+{% if events %}
+<div class="events-grid">
+    {% for event in events %}
+    <div class="event-card">
+        <span class="badge">{{ event.category }}</span>
+        {# Jinja2: виклик методу рядка upper() #}
+        <h3>{{ event.title }}</h3>
+        <p class="event-meta">📅 {{ event.date }} &nbsp;|&nbsp; 📍 {{ event.location }}</p>
+        <p>{{ event.description }}</p>
+        <p class="seats">
+            {% if event.seats > 50 %}
+            ✅ Місць достатньо ({{ event.seats }})
+            {% else %}
+            ⚠️ Залишилось місць: {{ event.seats }}
+            {% endif %}
+        </p>
+        {# Jinja2: арифметика в шаблоні #}
+        <p class="seats" style="font-size:.8rem;color:#aaa;">
+            Зайнятість: {{ ((500 - event.seats) / 500 * 100) | round(1) }}%
+        </p>
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">
+            Зареєструватись
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty">Наразі немає запланованих подій. Перевірте пізніше.</p>
+{% endif %}
+{% endblock %}

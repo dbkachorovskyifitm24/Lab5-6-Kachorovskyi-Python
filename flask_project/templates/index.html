@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+{# Jinja2: макрос для відображення картки події #}
+{% macro event_card(event) %}
+<div class="event-card">
+    <span class="badge">{{ event.category }}</span>
+    <h3>{{ event.title }}</h3>
+    <p class="event-meta">📅 {{ event.date }} &nbsp;|&nbsp; 📍 {{ event.location }}</p>
+    {# Jinja2: виклик методу рядка — недоступно в DTL #}
+    <p>{{ event.description[:80] }}{% if event.description|length > 80 %}...{% endif %}</p>
+    <p class="seats">Місць: {{ event.seats }}</p>
+</div>
+{% endmacro %}
+
+<section class="hero">
+    <h1>{{ site_name }}</h1>
+    <p class="lead">{{ welcome_text }}</p>
+    <p class="stats">Доступно подій: <strong>{{ total_events }}</strong></p>
+    <a href="{{ url_for('events_list') }}" class="btn btn-primary">Переглянути всі події</a>
+    <a href="{{ url_for('register') }}" class="btn btn-secondary">Зареєструватись</a>
+</section>
+
+<section class="featured-events">
+    <h2>Найближчі події</h2>
+    {% if events %}
+    <div class="events-grid">
+        {% for event in events %}
+        {{ event_card(event) }}
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Поки що немає запланованих подій.</p>
+    {% endif %}
+</section>
+{% endblock %}

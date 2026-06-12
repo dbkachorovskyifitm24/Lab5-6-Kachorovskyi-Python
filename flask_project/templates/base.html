@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EventHub{% endblock %} | EventHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a href="{{ url_for('index') }}" class="logo">🎯 EventHub</a>
+        <nav class="main-nav">
+            <a href="{{ url_for('index') }}">Головна</a>
+            <a href="{{ url_for('events_list') }}">Події</a>
+            <a href="{{ url_for('register') }}">Реєстрація</a>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="messages">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; {{ current_year }} EventHub — Платформа IT-подій України</p>
+    </div>
+</footer>
+</body>
+</html>
